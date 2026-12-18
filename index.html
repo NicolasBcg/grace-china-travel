@@ -143,7 +143,7 @@
   .facts span{font-size:.86rem;color:var(--muted)}
 
   /* local touch */
-  .local{position:relative;color:#fff;background:#1a1412 url(assets/img/lanterns.jpg) center/cover no-repeat}
+  .local{position:relative;color:#fff;background:#1a1412 url(assets/img/temple-eaves.jpg) center/cover no-repeat}
   .local::before{content:"";position:absolute;inset:0;background:rgba(14,10,8,.82)}
   .local .wrap{position:relative}
   .local .eyebrow{color:#E8B9A9}
@@ -252,6 +252,24 @@
   footer summary::after{content:""}
   footer details p{font-size:.76rem;color:rgba(246,242,234,.55);max-width:none;line-height:1.8}
 
+  /* "Book a call" with Grace's face, repeated through the page */
+  .talk{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:64px;padding:22px 26px;background:var(--white);border:1px solid var(--line)}
+  .talk img{width:64px;height:64px;border-radius:50%;object-fit:cover;flex:none}
+  .talk p{flex:1 1 260px;margin:0;color:var(--ink-2)}
+  .talk p b{display:block;font:500 1.35rem/1.25 var(--serif);color:var(--ink)}
+  .on-dark .talk,.local .talk{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.2)}
+  .on-dark .talk p,.local .talk p{color:rgba(255,255,255,.75)}
+  .on-dark .talk p b,.local .talk p b{color:#fff}
+  .split-text .talk{margin-top:44px}
+  /* floating button */
+  .float-cta{position:fixed;right:20px;bottom:20px;z-index:30;display:flex;align-items:center;gap:12px;padding:8px 22px 8px 8px;background:var(--red);color:#fff;text-decoration:none;border-radius:999px;box-shadow:0 14px 34px -10px rgba(0,0,0,.45);font:500 .78rem/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;opacity:0;transform:translateY(20px);pointer-events:none;transition:opacity .3s,transform .3s,background .25s}
+  .float-cta.show{opacity:1;transform:none;pointer-events:auto}
+  .float-cta:hover{background:var(--red-2)}
+  .float-cta img{width:44px;height:44px;border-radius:50%;object-fit:cover;border:2px solid rgba(255,255,255,.85)}
+  .float-cta small{display:block;font-size:.62rem;letter-spacing:.12em;opacity:.8;margin-top:4px}
+  @media (max-width:480px){.float-cta{right:12px;bottom:12px;left:12px;justify-content:center}}
+  @media (prefers-reduced-motion:reduce){.float-cta{transition:none}}
+
   .reveal{opacity:0;transform:translateY(24px);transition:opacity 1s ease,transform 1s ease}
   .reveal.in{opacity:1;transform:none}
   @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.tile img{transition:none}}
@@ -310,6 +328,12 @@
         <div class="challenge"><span class="num">05</span><h3>Problems on the ground</h3><p>A missing driver, a cancelled train, a hotel issue: someone needs to call in Chinese, right now.</p></div>
         <div class="challenge"><span class="num">06</span><h3>Generic tours</h3><p>Big ground operators sell standard circuits. Your clients want a trip that fits them.</p></div>
       </div>
+    
+      <div class="talk reveal">
+        <img src="assets/img/grace-avatar.jpg" alt="Grace" loading="lazy" width="64" height="64">
+        <p><b>Sound familiar?</b>Tell me how you handle China today. 20 minutes, no sales pitch.</p>
+        <a href="#book" class="btn btn-red">Book a call</a>
+      </div>
     </div>
   </section>
 
@@ -326,7 +350,7 @@
       <div class="mosaic reveal">
         <figure class="tile t-big"><img src="assets/img/great-wall.jpg" alt="The Great Wall of China winding over green mountains" loading="lazy"><figcaption>Beijing<small>The Great Wall</small></figcaption></figure>
         <figure class="tile"><img src="assets/img/forbidden-city.jpg" alt="Red walls and golden roofs of the Forbidden City" loading="lazy"><figcaption>Beijing<small>The Forbidden City</small></figcaption></figure>
-        <figure class="tile"><img src="assets/img/shanghai-bund.jpg" alt="Shanghai skyline at night seen from the Bund" loading="lazy"><figcaption>Shanghai<small>The Bund by night</small></figcaption></figure>
+        <figure class="tile"><img src="assets/img/chongqing-hongyadong.jpg" alt="Neon signs and wooden stilt buildings of Hongyadong in Chongqing at night" loading="lazy"><figcaption>Chongqing<small>Hongyadong by night</small></figcaption></figure>
         <figure class="tile t-wide"><img src="assets/img/zhangjiajie.jpg" alt="Sandstone pillars of Zhangjiajie in the mist" loading="lazy"><figcaption>Hunan<small>Zhangjiajie</small></figcaption></figure>
         <figure class="tile t-wide"><img src="assets/img/yuanyang-terraces.jpg" alt="Flooded rice terraces of Yuanyang" loading="lazy"><figcaption>Yunnan<small>Yuanyang rice terraces</small></figcaption></figure>
         <figure class="tile"><img src="assets/img/fenghuang.jpg" alt="Wooden stilt houses along the river in Fenghuang" loading="lazy"><figcaption>Hunan<small>Fenghuang old town</small></figcaption></figure>
@@ -342,7 +366,7 @@
         <span class="eyebrow">What I do</span>
         <h2>Your China expert, <em>trip by trip</em></h2>
         <p class="lead">I work behind the scenes for your agency. You sell the trip under your brand; I make sure China works for your travellers.</p>
-        <p style="margin-top:34px"><a href="#book" class="btn btn-line">Talk about a trip</a></p>
+        <p style="margin-top:34px"><a href="#book" class="btn btn-red">Book a 20-minute call</a></p>
       </div>
       <div class="reveal">
         <div class="svc">
@@ -380,7 +404,7 @@
 
   <!-- SUPPORT -->
   <section id="support" class="split">
-    <div class="split-img" style="background-image:url(assets/img/guilin-mist.jpg)">
+    <div class="split-img" style="background-image:url(assets/img/shanghai-yu-garden-night.jpg)">
       <div class="phone" aria-label="Example of a conversation between a traveller and Grace">
         <div class="phone-head"><span class="seal">G</span><div><strong>Grace</strong><small>● online · Shanghai</small></div></div>
         <div class="msg in">Hi Grace! Our driver isn't at the station exit 😟<time>09:12</time></div>
@@ -399,6 +423,11 @@
         <div><b>WhatsApp · WeChat</b><span>The apps they already use</span></div>
         <div><b>In Chinese</b><span>With hotels, drivers, stations</span></div>
       </div>
+      <div class="talk reveal">
+        <img src="assets/img/grace-avatar.jpg" alt="Grace" loading="lazy" width="64" height="64">
+        <p><b>Want this for your travellers?</b>Let's see how on-trip support would work for your agency.</p>
+        <a href="#book" class="btn btn-red">Book a call</a>
+      </div>
     </div>
   </section>
 
@@ -416,6 +445,12 @@
         <div class="local-item"><span class="n">iii.</span><h3>The restaurant locals love</h3><p>Bookings by phone in Chinese, at places with no English website.</p></div>
         <div class="local-item"><span class="n">iv.</span><h3>The tickets that sell out</h3><p>Real-name bookings with passports, made at the right moment.</p></div>
       </div>
+    
+      <div class="talk reveal">
+        <img src="assets/img/grace-avatar.jpg" alt="Grace" loading="lazy" width="64" height="64">
+        <p><b>A trip in mind?</b>Send me the brief and I'll tell you what I would do differently.</p>
+        <a href="#book" class="btn btn-red">Book a call</a>
+      </div>
     </div>
   </section>
 
@@ -431,6 +466,12 @@
         <div class="step"><div class="dot"></div><small>Step two</small><h3>I meet your travellers</h3><p>A video call to understand them, in your agency's name if you prefer.</p></div>
         <div class="step"><div class="dot"></div><small>Step three</small><h3>We co-design the trip</h3><p>A first draft within a few working days, then we fine-tune it by email.</p></div>
         <div class="step"><div class="dot"></div><small>Step four</small><h3>I'm there during the trip</h3><p>With the support option, your travellers can reach me every day.</p></div>
+      </div>
+    
+      <div class="talk reveal">
+        <img src="assets/img/grace-avatar.jpg" alt="Grace" loading="lazy" width="64" height="64">
+        <p><b>Ready for your first China trip?</b>Book a call and we start with a real request.</p>
+        <a href="#book" class="btn btn-red">Book a call</a>
       </div>
     </div>
   </section>
@@ -474,8 +515,7 @@
   <!-- ABOUT -->
   <section id="about" class="about">
     <div class="wrap about-grid">
-      <!-- To use Grace's photo: add website/assets/img/grace.jpg and change the background-image below to url(assets/img/grace.jpg) -->
-      <div class="portrait reveal" style="background-image:url(assets/img/shanghai-yu-garden.jpg)"><span class="portrait-cap">Shanghai · my home base</span></div>
+      <div class="portrait reveal" role="img" aria-label="Grace on a temple balcony" style="background-image:url(assets/img/grace.jpg)"><span class="portrait-cap">Shanghai · my home base</span></div>
       <div class="reveal">
         <span class="eyebrow">About me</span>
         <h2>Hi, <em>I'm Grace</em></h2>
@@ -485,6 +525,7 @@
         <p>I know China region by region, its cultures and above all its food. I speak Mandarin and English, plus a bit of Spanish and French.</p>
         <p>Today I'm back in China, in Shanghai, and I work with travel agencies across Europe who want to offer China to their clients without the headaches. Your clients stay your clients. I just make China work for them.</p>
         <div class="places"><span><b>Xi'an</b>Born</span><span><b>Barcelona</b>Lived</span><span><b>Cambodia</b>Lived</span><span><b>Shanghai</b>Now</span></div>
+        <p style="margin-top:34px"><a href="#book" class="btn btn-red">Book a call with me</a></p>
       </div>
     </div>
   </section>
@@ -503,6 +544,12 @@
         <details><summary>How much does it cost?</summary><p>You pay per trip, with no subscription. The price depends on the length of the trip and the options you choose. I offer special conditions for your first trips. Let's talk about it on a call.</p></details>
         <details><summary>Do you work with my existing local partner in China?</summary><p>Yes. I can design the trip and support your travellers while your usual ground operator handles the bookings, or I can help you find trusted local suppliers.</p></details>
         <details><summary>What if my agency doesn't sell China yet?</summary><p>That's a great place to start. I can help you build your first China trips and answer your team's questions.</p></details>
+      </div>
+    
+      <div class="talk reveal">
+        <img src="assets/img/grace-avatar.jpg" alt="Grace" loading="lazy" width="64" height="64">
+        <p><b>Another question?</b>Ask me directly, in a 20-minute call.</p>
+        <a href="#book" class="btn btn-red">Book a call</a>
       </div>
     </div>
   </section>
@@ -528,6 +575,8 @@
 
 </main>
 
+<a href="#book" class="float-cta" id="float-cta" aria-label="Book a 20-minute call with Grace"><img src="assets/img/grace-avatar.jpg" alt="" width="44" height="44"><span>Book a call<small>20 min with Grace</small></span></a>
+
 <footer>
   <div class="wrap">
     <span>© <span id="year"></span> Grace · China Travel Partner · Shanghai, China</span>
@@ -536,16 +585,13 @@
       <summary>Photo credits</summary>
       <p>
         Li River, Guilin: chensiyuan, <a href="https://commons.wikimedia.org/w/index.php?curid=17045998">Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> ·
-        Li River hills in mist: Dcrjsr, <a href="https://commons.wikimedia.org/w/index.php?curid=9060308">Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a> ·
         Great Wall: <a href="https://www.rawpixel.com/image/5906479/photo-image-public-domain-green-nature">rawpixel</a>, CC0 ·
         Forbidden City: Ray Devlin, <a href="https://commons.wikimedia.org/w/index.php?curid=73943399">Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a> ·
-        Night view from the Bund: JesseW900, <a href="https://commons.wikimedia.org/w/index.php?curid=36814649">Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> ·
         Zhangjiajie: chensiyuan, <a href="https://commons.wikimedia.org/w/index.php?curid=22046362">Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> ·
         Yuanyang rice terraces: chensiyuan, <a href="https://commons.wikimedia.org/w/index.php?curid=23692490">Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> ·
         Fenghuang: chensiyuan, <a href="https://commons.wikimedia.org/w/index.php?curid=22060319">Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> ·
         West Lake, Hangzhou: Vmenkov, <a href="https://commons.wikimedia.org/w/index.php?curid=19191439">Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a> ·
-        Lanterns: <a href="https://www.rawpixel.com/image/3299391/free-photo-image-china-lanterns-background-chinese-asian">rawpixel</a>, CC0 ·
-        Yu Garden, Shanghai: Stefan Fussan, <a href="https://commons.wikimedia.org/wiki/File:Shanghai_-_Yu_Garden_-_0035.jpg">Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>.
+        Chongqing, Yu Garden by night and temple roofs: our own photos.
         Images resized.
       </p>
     </details>
@@ -583,6 +629,13 @@
   const hdr = document.getElementById("hdr");
   const onScroll = () => hdr.classList.toggle("solid", window.scrollY > window.innerHeight * 0.7);
   onScroll(); window.addEventListener("scroll", onScroll, { passive: true });
+
+  // Floating "Book a call": visible after the hero, hidden over the booking section
+  const fl = document.getElementById("float-cta"), bookSec = document.getElementById("book");
+  let bookVisible = false;
+  new IntersectionObserver(es => { bookVisible = es[0].isIntersecting; flUpdate(); }, { threshold: 0.05 }).observe(bookSec);
+  const flUpdate = () => fl.classList.toggle("show", window.scrollY > window.innerHeight * 0.8 && !bookVisible);
+  window.addEventListener("scroll", flUpdate, { passive: true });
 
   // Reveal on scroll
   const io = new IntersectionObserver((es) => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: 0.12 });
