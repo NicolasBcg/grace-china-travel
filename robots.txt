@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /design-options/
+
+Sitemap: https://thechinapartner.com/sitemap.xml
