@@ -273,6 +273,15 @@
   .reveal{opacity:0;transform:translateY(24px);transition:opacity 1s ease,transform 1s ease}
   .reveal.in{opacity:1;transform:none}
   @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.tile img{transition:none}}
+  /* Analytics consent card */
+  .consent{position:fixed;left:20px;bottom:20px;z-index:40;max-width:340px;background:var(--ink);color:rgba(246,242,234,.85);padding:18px 20px;box-shadow:0 14px 34px -10px rgba(0,0,0,.5);font:300 .84rem/1.55 var(--sans)}
+  .consent[hidden]{display:none}
+  .consent p{margin:0 0 12px}
+  .consent .c-btns{display:flex;gap:10px}
+  .consent button{font:500 .72rem/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;padding:10px 16px;border:1px solid rgba(246,242,234,.4);background:transparent;color:#fff;cursor:pointer}
+  .consent button.c-yes{background:var(--red);border-color:var(--red)}
+  .consent button:hover{opacity:.85}
+  @media (max-width:480px){.consent{left:12px;right:12px;bottom:12px;max-width:none}body.consent-open .float-cta{display:none}}
 </style>
 </head>
 <body>
@@ -577,10 +586,24 @@
 
 <a href="#book" class="float-cta" id="float-cta" aria-label="Book a 20-minute call with Grace"><img src="assets/img/grace-avatar.jpg" alt="" width="44" height="44"><span>Book a call<small>20 min with Grace</small></span></a>
 
+<div class="consent" id="consent" role="dialog" aria-label="Analytics" hidden>
+  <p>Can I record how visitors use this page (scrolling, clicks)? It helps me improve it. No ads, nothing sold.</p>
+  <div class="c-btns"><button class="c-yes" id="c-yes">OK</button><button id="c-no">No thanks</button></div>
+</div>
+
 <footer>
   <div class="wrap">
     <span>© <span id="year"></span> Grace · China Travel Partner · Shanghai, China</span>
     <span id="footer-contact"></span>
+    <details>
+      <summary>Privacy</summary>
+      <p>
+        This site uses PostHog (servers in the EU) to count visits and see which parts of the page are read, without cookies and without knowing who you are.
+        Only if you click "OK" on the small banner, it also records your session (mouse, scrolling, clicks) to help improve the page. Text you type is never recorded.
+        No advertising, no data sold. Booking a call is handled by Cal.com. Questions or deletion requests: grace.feng@thechinapartner.com.
+        <a href="#" id="consent-reset">Change my choice</a>
+      </p>
+    </details>
     <details>
       <summary>Photo credits</summary>
       <p>
@@ -721,6 +744,105 @@
         "\nCountry: " + (f.get("country") || "-") + "\nAvailability: " + f.get("slots") + "\n\n" + (f.get("message") || "");
       window.location.href = "mailto:" + CONFIG.email + "?subject=" + encodeURIComponent("Call request: " + f.get("agency")) + "&body=" + encodeURIComponent(body);
     });
+  }
+</script>
+<script>
+  /* ============================================================
+     ANALYTICS (PostHog, EU servers)
+     - Everyone: anonymous, no cookies (memory only): page view,
+       clicks, time spent on each section, scroll depth, booking funnel.
+     - Only after "OK": cookies, session recordings and heatmaps.
+     ============================================================ */
+  const PH_KEY = "phc_xoWayEvdfe83zqb6UXEzjRwmMANEocTMHGWypj3qDfEs";
+  !function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="init capture register register_once register_for_session unregister opt_out_capturing has_opted_out_capturing opt_in_capturing reset isFeatureEnabled getFeatureFlag onFeatureFlags identify setPersonProperties startSessionRecording stopSessionRecording set_config get_distinct_id".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+
+  const consentKey = "tcp_analytics_consent";
+  const consent = localStorage.getItem(consentKey);   // "yes" | "no" | null
+  const isLocal = /^(localhost|127\.|file:)/.test(location.hostname || "file:");
+
+  posthog.init(PH_KEY, {
+    api_host: "https://eu.i.posthog.com",
+    persistence: consent === "yes" ? "localStorage+cookie" : "memory",
+    person_profiles: "identified_only",
+    autocapture: true,
+    capture_pageview: true,
+    capture_pageleave: true,
+    disable_session_recording: consent !== "yes",
+    enable_heatmaps: consent === "yes",
+    session_recording: { maskAllInputs: true },
+    opt_out_useragent_filter: location.search.includes("phtest"),   // tests only: headless browsers count as bots
+    loaded: ph => { if (isLocal && !location.search.includes("phtest")) ph.opt_out_capturing(); }
+  });
+
+  // Which agency, if they came from a personal link in our emails (?a=agency-name)
+  const qs = new URLSearchParams(location.search);
+  if (qs.get("a")) posthog.register({ agency_ref: qs.get("a") });
+
+  // Consent card
+  const cBox = document.getElementById("consent");
+  const showConsent = () => { cBox.hidden = false; document.body.classList.add("consent-open"); };
+  const hideConsent = () => { cBox.hidden = true; document.body.classList.remove("consent-open"); };
+  if (!consent) setTimeout(showConsent, 2500);
+  document.getElementById("c-yes").onclick = () => {
+    localStorage.setItem(consentKey, "yes"); hideConsent();
+    posthog.set_config({ persistence: "localStorage+cookie", enable_heatmaps: true });
+    posthog.startSessionRecording();
+    posthog.capture("analytics_consent", { choice: "yes" });
+  };
+  document.getElementById("c-no").onclick = () => {
+    localStorage.setItem(consentKey, "no"); hideConsent();
+    posthog.capture("analytics_consent", { choice: "no" });
+  };
+  document.getElementById("consent-reset").onclick = e => { e.preventDefault(); localStorage.removeItem(consentKey); location.reload(); };
+
+  // Time spent on each section: a section counts while it covers the middle of the screen
+  const secName = el => el.id || ({ hero: "hero", dest: "destinations", local: "local-touch", why: "why-me" })[el.classList[0]] || "challenges";
+  const secs = [...document.querySelectorAll("main > section:not([hidden])")];
+  const secTime = {}, seen = new Set();
+  let current = null, since = performance.now(), maxDepth = 0;
+  const flush = () => { if (current && !document.hidden) secTime[current] = (secTime[current] || 0) + (performance.now() - since); since = performance.now(); };
+  const whichSection = () => {
+    const mid = window.innerHeight / 2;
+    const s = secs.find(el => { const r = el.getBoundingClientRect(); return r.top <= mid && r.bottom > mid; });
+    return s ? secName(s) : null;
+  };
+  const onMove = () => {
+    const now = whichSection();
+    const depth = Math.round(100 * (window.scrollY + window.innerHeight) / document.documentElement.scrollHeight);
+    if (depth > maxDepth) maxDepth = depth;
+    if (now === current) return;
+    flush(); current = now;
+    if (now && !seen.has(now)) { seen.add(now); posthog.capture("section_viewed", { section: now, order: seen.size }); }
+  };
+  window.addEventListener("scroll", onMove, { passive: true });
+  window.addEventListener("resize", onMove);
+  onMove();
+  let sent = false;
+  const sendTimes = () => {
+    flush();
+    const props = { scroll_depth: maxDepth, sections_seen: seen.size };
+    let total = 0;
+    for (const [k, v] of Object.entries(secTime)) { const sec = Math.round(v / 100) / 10; props["t_" + k] = sec; total += sec; }
+    props.t_total = Math.round(total);
+    if (total > 1) posthog.capture("section_time", props, { transport: "sendBeacon" });
+  };
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) { sendTimes(); sent = true; }   // tab hidden or closed: send what we have
+    else { since = performance.now(); if (sent) { for (const k in secTime) delete secTime[k]; sent = false; } }
+  });
+
+  // "Book a call" buttons: which one was clicked
+  document.querySelectorAll('a[href="#book"]').forEach(a => a.addEventListener("click", () => {
+    const sec = a.closest("section");
+    posthog.capture("book_cta_click", { from: a.id === "float-cta" ? "floating-button" : (sec ? secName(sec) : "header") });
+  }));
+
+  // Booking funnel inside the Cal.com calendar
+  if (window.Cal && Cal.ns && Cal.ns.intro) {
+    Cal.ns.intro("on", { action: "linkReady", callback: () => posthog.capture("cal_loaded") });
+    Cal.ns.intro("on", { action: "__routeChanged", callback: () => posthog.capture("cal_step") });
+    Cal.ns.intro("on", { action: "bookingSuccessfulV2", callback: e => posthog.capture("call_booked", { start: e.detail && e.detail.data && e.detail.data.startTime }) });
+    Cal.ns.intro("on", { action: "bookingSuccessful", callback: () => posthog.capture("call_booked_legacy") });
   }
 </script>
 </body>
